@@ -31,6 +31,8 @@ namespace MVCAssignment.Configurations
                 TB.HasCheckConstraint("Ck_Email", "Email like '_%@_%._%'");
                 TB.HasCheckConstraint("Ck_Phone", "Len(Phone) And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
             });
+
+            builder.ComplexProperty(x => x.Address);
         }
     }
 }

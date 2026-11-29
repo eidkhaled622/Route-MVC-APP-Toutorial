@@ -13,5 +13,6 @@ namespace MVCAssignment.Models
         public int DurationDays { get; set; }
         public decimal Price { get; set; }
         public bool isActive { get; set; }
+        public ICollection<MemberShip> Memberships { get; set; } = default!;
     }
 }

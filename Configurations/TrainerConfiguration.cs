@@ -14,6 +14,13 @@ namespace MVCAssignment.Configurations
         {
             builder.Property(t => t.CreatedAt).HasDefaultValueSql("GetDate()");
 
+            #region Relations
+            builder.HasMany(t => t.Sessions)
+            .WithOne(s => s.Trainer)
+            .HasForeignKey(x => x.TrainerId)
+            .OnDelete(DeleteBehavior.Cascade);
+            #endregion
+
             base.Configure(builder);
         }
     }
