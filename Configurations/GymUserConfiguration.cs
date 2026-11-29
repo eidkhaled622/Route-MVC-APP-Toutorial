@@ -26,10 +26,15 @@ namespace MVCAssignment.Configurations
             builder.HasIndex(GU => GU.Phone)
             .IsUnique();
 
-            builder.ToTable(TB =>
+            builder.ToTable(t =>
             {
-                TB.HasCheckConstraint("Ck_Email", "Email like '_%@_%._%'");
-                TB.HasCheckConstraint("Ck_Phone", "Len(Phone) And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
+                t.HasCheckConstraint(
+                    $"CK_{typeof(T).Name}_Email",
+                    "Email LIKE '_%@_%._%'");
+
+                t.HasCheckConstraint(
+                    $"CK_{typeof(T).Name}_Phone",
+                    "Phone LIKE '01[0125][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'");
             });
 
             builder.ComplexProperty(x => x.Address);
