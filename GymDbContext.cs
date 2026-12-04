@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client.Extensibility;
+using MVCAssignment.Configurations;
+using MVCAssignment.Models;
+
+namespace MVCAssignment
+{
+    public class GymDbContext : DbContext
+    {
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
+        {
+
+        }
+        protected override void OnModelCreating(ModelBuilder ModelBuilder)
+        {
+            ModelBuilder.ApplyConfigurationsFromAssembly(typeof(MemberConfigurations).Assembly);
+        }
+
+        public DbSet<Member> Members { get; set; }
+        public DbSet<MemberShip> Memberships { get; set; }
+        public DbSet<Plan> Plans { get; set; }
+        public DbSet<Session> Sessions { get; set; }
+        public DbSet<Trainer> Trainers { get; set; }
+    }
+}
