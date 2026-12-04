@@ -11,9 +11,9 @@ namespace MVCAssignment
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=localhost;Database=Gym-Management;Trusted_Connection=True;TrustServerCertificate=True;");
+
         }
         protected override void OnModelCreating(ModelBuilder ModelBuilder)
         {

@@ -21,12 +21,11 @@
         <div class="grid-cards">
             @foreach (var plan in Model)
             {
-
                 <div class="card-r plan-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
                         <h2 class="plan-name">@plan.Name</h2>
                         <span class="badge-r @(plan.isActive? "badge-ok" : "badge-mute")">@(plan.isActive ? "Active" :
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "Inactive")</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    "Inactive")</span>
                         </div>
                         <div class="plan-price">@plan.Price.ToString("N0")<small>EGP</small></div>
                         <div class="plan-meta"><i class="bi bi-calendar-range"></i> @plan.DurationDays days</div>
@@ -39,8 +38,7 @@
                                 }
                                 <!-- BACKEND: POST that switches IsActive (active → inactive) → needs the plan Id -->
                                 <!-- data-confirm shows a confirm box before submitting (site.js) -->
-                                <form asp-action="ToggleStatus" asp-route-id="@plan.id" action="#" method="post"
-                                      style="flex:1;display:flex"
+                                <form asp-action="ToggleStatus" asp-route-id="@plan.id" method="post" style="flex:1;display:flex"
                                       data-confirm="Deactivate @plan.Name? It won't be available for new memberships.">
                                     <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i
                                         class="bi bi-pause-circle"></i> Deactivate</button>
@@ -49,9 +47,12 @@
                             </div>
                         }
                     </div>
-                    <div class="card-r empty" style="margin-top:22px">
-                        <div class="empty-icon"><i class="bi bi-tags"></i></div>
-                        <h3>No plans found</h3>
-                    </div>
+                    @if (!Model.Any())
+                    {
+                        <div class="card-r empty" style="margin-top:22px">
+                            <div class="empty-icon"><i class="bi bi-tags"></i></div>
+                            <h3>No plans found</h3>
+                        </div>
+                    }
 
                 </main>
