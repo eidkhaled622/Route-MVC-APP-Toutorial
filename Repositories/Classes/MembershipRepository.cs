@@ -13,6 +13,11 @@ namespace MVCAssignment.Repositories.Classes
     public class MembershipRepository : IMembershipRepository
     {
         public GymDbContext _context { get; set; }
+
+        public MembershipRepository(GymDbContext context)
+        {
+            _context = context;
+        }
         public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct)
         {
             try
